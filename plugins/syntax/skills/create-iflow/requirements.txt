@@ -1,0 +1,48 @@
+For creatiung BTP-IS iflow we have several requirements
+1. Naming convetion
+2. best practice
+3. Templates
+4. Jira task 
+5. request form
+
+1. Naming convention
+In the moment we have this page:
+https://syntax.atlassian.net/wiki/spaces/CPI/pages/2285666311/SAP+CPI+Naming+Conventions+Packages+Content
+
+This should be convert to an word document and add to the package AAA00.Registry 
+AS we have several customer we have different access type to cpi where you can either access the packgae directly or we must provide the package as download
+Each custmer can adapt , change and enchance the naming convetion, thus we need the customer specific version of the document as the basis
+
+2. Best practice
+In the moment we have this page:
+https://syntax.atlassian.net/wiki/spaces/CPI/pages/1655439361/Best+Practices+for+SAP+CPI+Architecture+Performance+Security+and+Documentation
+
+Same as for 1. should this also part of AAA00.Registry package und handled in the same way
+
+3. Templates
+We starting discussion here 
+https://syntax.atlassian.net/wiki/spaces/CPI/pages/2249064452/CPI+iFlow+Template+System+Design+Discussion
+And in CPI skill connection SYN-D we have a template package SYN.IT.Templates
+In a first step we will create here several Templates
+1. create the SYN.IT.Template.AA000.Registry packgae here with word documents from 1. and 2.
+1.1 Copy here the package from SW-D to SYN-D and remane it to template aname above
+2. create the SYN.IT.Template.VMP01.ValueMappings, we will later adding some global ValueMappings 
+2.1 same as for 1.
+3. create the SYN.IT.Template.Util01.UtilitisLoggingErrorHandling, we will create later common iflows here
+3.1 This is not existing so far. We need some common iflows for error logging, death letter queue, datastore and retry handling, email alerting, mqtt status publishing,...
+    Make some suggestions for common iflows here
+4. iFlow Templates for AI input to generate new iflows. We need the following templates 
+    - default: basis iflow for simple processing of one message with simple mapping, no lookup but with exception handling and test and tracce option.
+    - lookup: enhance basis iflow with common request/response structure. Looping over request structure, prepare lookup request and execute API call, collect the result in response structure
+    - cdm: enhance basis with mapping to a cdm (graphically, read from valuemapping which lookups should be executed, prepare lookup request message, execute und collect response messages, Execute mapping to join the lookupresult as graphical mapping, forwar message to a sending iflow if cofigured in a value mapping or send out to default location
+    - dispatcher: enhance basis with preprocessing service to dispatch a message depending message content based routing to several receiver process e.g. cdm 
+    - send: enhance basis get normally called by cdm or dispatcher and map the message to receiver format and send it to the partner
+
+Create a fire task for this to precess here step by step with topics as subtask, each template iflow is one subtask below epic  sapip-4
+‚
+
+
+
+
+
+ 
